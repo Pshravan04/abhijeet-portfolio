@@ -77,12 +77,18 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 
 function addRevealClasses() {
-  const els = document.querySelectorAll(
+  // Elements that need the reveal class added automatically
+  const autoEls = document.querySelectorAll(
     '.service-card, .work-card, .stat-item, .testimonial-card, .step, .faq-item, .section-header, .about-grid, .contact-inner'
   );
-  els.forEach((el, i) => {
+  autoEls.forEach((el, i) => {
     el.classList.add('reveal');
-    el.dataset.delay = (i % 4) * 80; // stagger by column
+    el.dataset.delay = (i % 4) * 80;
+  });
+
+  // Observe all elements that have the reveal class (whether added above or in HTML)
+  const allReveals = document.querySelectorAll('.reveal');
+  allReveals.forEach(el => {
     revealObserver.observe(el);
   });
 }
@@ -200,13 +206,81 @@ document.querySelectorAll('.work-card').forEach(card => {
   });
 });
 
-/* ─── SMOOTH PARALLAX ON HERO GLOWS ─── */
+/* ─── SLIDING HERO GLOWS (Optimized) ─── */
 const glow1 = document.querySelector('.glow-1');
 const glow2 = document.querySelector('.glow-2');
+let lastX = 0, lastY = 0;
+let ticking = false;
+
 document.addEventListener('mousemove', e => {
-  if (!glow1 || !glow2) return;
-  const x = (e.clientX / window.innerWidth - 0.5) * 40;
-  const y = (e.clientY / window.innerHeight - 0.5) * 40;
-  glow1.style.transform = `translate(${x * 0.6}px, ${y * 0.6}px)`;
-  glow2.style.transform = `translate(${-x * 0.4}px, ${-y * 0.4}px)`;
+  lastX = e.clientX;
+  lastY = e.clientY;
+
+  if (!ticking) {
+    window.requestAnimationFrame(() => {
+      if (glow1 && glow2) {
+        const x = (lastX / window.innerWidth - 0.5) * 40;
+        const y = (lastY / window.innerHeight - 0.5) * 40;
+        glow1.style.transform = `translate(${x * 0.6}px, ${y * 0.6}px)`;
+        glow2.style.transform = `translate(${-x * 0.4}px, ${-y * 0.4}px)`;
+      }
+      ticking = false;
+    });
+    ticking = true;
+  }
 }, { passive: true });
+
+/* ─── FAN GALLERY INTERactivity (Performance Adjusted) ─── */
+const fanCards = document.querySelectorAll('.fan-card');
+const fanClasses = ['card-1', 'card-2', 'card-3', 'card-4', 'card-5'];
+
+fanCards.forEach((card) => {
+  card.addEventListener('click', () => {
+    let currentClass = '';
+    fanClasses.forEach(c => {
+      if (card.classList.contains(c)) currentClass = c;
+    });
+
+    const currentIndex = fanClasses.indexOf(currentClass);
+    const offset = 2 - currentIndex; 
+    if (offset === 0) return; 
+
+    shiftGallery(offset);
+  });
+});
+
+function shiftGallery(offset) {
+  const cardsArray = Array.from(fanCards);
+  const currentMapping = cardsArray.map(card => {
+    let clsIdx = -1;
+    fanClasses.forEach((c, i) => {
+      if (card.classList.contains(c)) clsIdx = i;
+    });
+    return clsIdx;
+  });
+
+  cardsArray.forEach((card, i) => {
+    const oldIdx = currentMapping[i];
+    let newIdx = (oldIdx + offset) % 5;
+    if (newIdx < 0) newIdx += 5;
+
+    fanClasses.forEach(c => card.classList.remove(c));
+    card.classList.add(fanClasses[newIdx]);
+
+    // Intelligent Video Management: Only play center card (index 2)
+    const video = card.querySelector('video');
+    if (newIdx === 2) {
+      if (video) {
+        video.setAttribute('preload', 'auto');
+        video.play().catch(() => { });
+        video.style.opacity = '1';
+      }
+    } else {
+      if (video) {
+        video.pause();
+        video.style.opacity = '0.7'; // dimmed side videos
+      }
+    }
+  });
+}
+

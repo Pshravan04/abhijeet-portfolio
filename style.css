@@ -178,11 +178,13 @@ body::before {
 .hero {
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 140px 24px 100px;
+  padding: 160px 24px 80px;
   position: relative;
   overflow: hidden;
+  text-align: center;
 }
 .hero-bg-grid {
   position: absolute; inset: 0;
@@ -192,38 +194,10 @@ body::before {
   background-size: 60px 60px;
   mask-image: radial-gradient(circle at center, black, transparent 90%);
 }
-.hero-glow {
-  position: absolute; border-radius: 50%;
-  filter: blur(140px); pointer-events: none;
-  opacity: 0.3;
-  animation: float-glow 20s infinite alternate ease-in-out;
-}
-@keyframes float-glow {
-  0% { transform: translate(0, 0); }
-  100% { transform: translate(100px, 50px); }
-}
-.glow-1 {
-  width: 700px; height: 700px;
-  background: var(--accent-1);
-  top: -200px; left: -200px;
-}
-.glow-2 {
-  width: 600px; height: 600px;
-  background: var(--accent-2);
-  bottom: -150px; right: -150px;
-}
-.hero-content {
-  position: relative; z-index: 10;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  align-items: center;
-  gap: 80px;
-  width: 100%;
-  max-width: 1300px;
-  margin: 0 auto;
-}
+
 .hero-text {
-  max-width: 680px;
+  max-width: 850px;
+  margin-bottom: 4rem;
 }
 .hero-badge {
   display: inline-flex; align-items: center; gap: 10px;
@@ -235,59 +209,74 @@ body::before {
   font-size: 0.8rem; font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
 }
 .hero-title {
   font-family: var(--font-head);
-  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-size: 3rem;
   font-weight: 900;
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-  margin-bottom: 2.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
   color: #fff;
+  will-change: opacity, transform;
 }
 .hero-sub {
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
   color: var(--text-muted);
-  font-weight: 400;
-  max-width: 520px; margin-bottom: 3.5rem;
+  max-width: 600px; margin: 0 auto 3rem;
   line-height: 1.5;
 }
-.hero-actions {
-  display: flex; align-items: center;
-  gap: 24px;
-}
-.hero-reel-side {
+
+/* Fan Gallery */
+.fan-gallery {
   position: relative;
-  display: flex; justify-content: flex-end;
+  width: 100%;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 2000px;
+  margin-top: 2rem;
 }
-.hero-card-vertical {
-  width: min(380px, 90vw);
+.fan-card {
+  position: absolute;
+  width: 260px;
   aspect-ratio: 9/16;
   background: #000;
-  border-radius: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   overflow: hidden;
-  box-shadow: 
-    0 50px 100px -20px rgba(0,0,0,0.7),
-    0 0 40px rgba(99, 102, 241, 0.3);
-  position: relative;
-  z-index: 10;
-}
-.hero-video-vertical {
-  width: 100%; height: 100%;
-  object-fit: cover;
-}
-.hero-card-glow {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 140%; height: 140%;
-  background: radial-gradient(circle, var(--accent-1) 0%, transparent 70%);
-  opacity: 0.3;
-  filter: blur(60px);
-  pointer-events: none;
+  box-shadow: 0 30px 60px -12px rgba(0,0,0,0.5);
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), z-index 0.3s, opacity 0.4s;
+  cursor: pointer;
   z-index: 1;
+  will-change: transform, z-index, opacity;
+}
+.fan-card video {
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0.7; transition: opacity 0.3s;
+}
+.fan-card:hover {
+  z-index: 100;
+  transform: scale(1.1) rotate(0deg) translateZ(100px) !important;
+}
+.fan-card:hover video { opacity: 1; }
+
+/* Fan Positioning */
+.card-1 { transform: translateX(-400px) rotate(-22deg) translateY(60px) scale(0.8); opacity: 0.5; z-index: 1; }
+.card-2 { transform: translateX(-200px) rotate(-12deg) translateY(20px) scale(0.9); opacity: 0.8; z-index: 2; }
+.card-3 { transform: translateX(0) rotate(0deg) translateY(0) scale(1); z-index: 10; opacity: 1; border-color: var(--accent-1); box-shadow: 0 0 50px rgba(99, 102, 241, 0.3); }
+.card-4 { transform: translateX(200px) rotate(12deg) translateY(20px) scale(0.9); opacity: 0.8; z-index: 2; }
+.card-5 { transform: translateX(400px) rotate(22deg) translateY(60px) scale(0.8); opacity: 0.5; z-index: 1; }
+
+@media (max-width: 900px) {
+  .hero { padding: 120px 20px 60px; }
+  .fan-gallery { height: 400px; transform: scale(0.85); }
+}
+@media (max-width: 600px) {
+  .fan-gallery { height: 350px; transform: scale(0.65); }
+  .hero-title { font-size: 3rem; }
 }
 @keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: none; } }
 
