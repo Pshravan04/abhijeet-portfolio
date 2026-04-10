@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhijeet Sharma — Video Editor</title>
+  <meta name="description"
+    content="Abhijeet Sharma is a professional short-form video editor specializing in CapCut, Adobe Premiere Pro, and After Effects. Creating scroll-stopping content." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ─── CURSOR ─── -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">
+      <img src="assets/logo.png" alt="AS Logo" class="logo-img" />
+      <span class="logo-text">Abhijeet<span class="accent">.</span></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#work" class="nav-link">Work</a></li>
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+
+    <div class="hero-reel-wrapper">
+      <video class="reel-video-bg" autoplay muted loop playsinline src="lv_0_20260307181757.mp4"></video>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge reveal">
+          <span class="badge-dot"></span>
+          Premium Video Editing
+        </div>
+        <h1 class="hero-title reveal">
+          Crafting <span class="gradient-text">Visual</span><br>Interactions.
+        </h1>
+        <p class="hero-sub reveal">
+          Hi, I'm Abhijeet Sharma. I edit high-impact short content, real estate walkthroughs, and influencer edits that
+          dominate the social feed.
+        </p>
+        <div class="hero-actions reveal">
+          <a href="#work" class="btn-primary">Explore Work</a>
+          <a href="#contact" class="btn-ghost">Start a Project →</a>
+        </div>
+      </div>
+
+      <div class="hero-reel-side reveal">
+        <div class="hero-card-vertical">
+          <video class="hero-video-vertical" autoplay muted loop playsinline src="lv_0_20260307181757.mp4"></video>
+        </div>
+        <div class="hero-card-glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ─── -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What I Do</span>
+        <h2 class="section-title">Services Built for <span class="gradient-text">Creators &amp; Brands</span></h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" data-index="01">
+          <div class="service-icon">✂️</div>
+          <h3>Short-Form Editing</h3>
+          <p>Reels, Shorts, TikToks — hook-first edits designed to stop the scroll and maximize watch time.</p>
+        </div>
+        <div class="service-card" data-index="02">
+          <div class="service-icon">🎬</div>
+          <h3>Motion Graphics</h3>
+          <p>Smooth transitions, kinetic text, and motion overlays that make your content stand out on any platform.</p>
+        </div>
+        <div class="service-card" data-index="03">
+          <div class="service-icon">🎨</div>
+          <h3>Color Grading</h3>
+          <p>Professional color grading and LUT application for a cinematic, polished look across all your content.</p>
+        </div>
+        <div class="service-card" data-index="04">
+          <div class="service-icon">🔊</div>
+          <h3>Sound Design</h3>
+          <p>Beat-synced cuts, trending audio integration, and clean audio mixing for maximum impact.</p>
+        </div>
+        <div class="service-card" data-index="05">
+          <div class="service-icon">📱</div>
+          <h3>Content Strategy</h3>
+          <p>Hook scripts, caption overlays, and format optimization to grow your audience and engagement fast.</p>
+        </div>
+        <div class="service-card" data-index="06">
+          <div class="service-icon">⚡</div>
+          <h3>Quick Turnaround</h3>
+          <p>24–48 hr delivery for most projects. Rush edits available. Built for the fast-paced creators' world.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WORK / PORTFOLIO ─── -->
+  <section class="work" id="work">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Portfolio</span>
+        <h2 class="section-title">Selected <span class="gradient-text">Productions</span></h2>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="short-content">Short Content Edits</button>
+        <button class="filter-btn" data-filter="real-estate">Real-estate</button>
+        <button class="filter-btn" data-filter="influencer">Influencer Edits</button>
+      </div>
+
+      <div class="work-grid" id="work-grid">
+
+        <div class="work-card" data-category="short-content">
+          <div class="work-thumb">
+            <video class="work-video" src="lv_0_20250922184813.mp4" muted loop playsinline></video>
+            <div class="work-overlay">
+              <a href="lv_0_20250922184813.mp4" target="_blank" class="work-link">Full Screen →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card" data-category="short-content">
+          <div class="work-thumb">
+            <video class="work-video" src="lv_0_20250930113723.mp4" muted loop playsinline></video>
+            <div class="work-overlay">
+              <a href="lv_0_20250930113723.mp4" target="_blank" class="work-link">Full Screen →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card" data-category="short-content">
+          <div class="work-thumb">
+            <video class="work-video" src="lv_0_20251001120035.mp4" muted loop playsinline></video>
+            <div class="work-overlay">
+              <a href="lv_0_20251001120035.mp4" target="_blank" class="work-link">Full Screen →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card" data-category="short-content">
+          <div class="work-thumb">
+            <video class="work-video" src="lv_0_20251017151059.mp4" muted loop playsinline></video>
+            <div class="work-overlay">
+              <a href="lv_0_20251017151059.mp4" target="_blank" class="work-link">Full Screen →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card" data-category="short-content">
+          <div class="work-thumb">
+            <video class="work-video" src="lv_0_20251025185252.mp4" muted loop playsinline></video>
+            <div class="work-overlay">
+              <a href="lv_0_20251025185252.mp4" target="_blank" class="work-link">Full Screen →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card" data-category="short-content">
+          <div class="work-thumb">
+            <video class="work-video" src="lv_0_20260307181757.mp4" muted loop playsinline></video>
+            <div class="work-overlay">
+              <a href="lv_0_20260307181757.mp4" target="_blank" class="work-link">Full Screen →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATS ─── -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-num" data-count="50">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Projects Delivered</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-count="30">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Happy Clients</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-count="100">0</span><span class="stat-plus">M+</span>
+          <span class="stat-label">Total Views Generated</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-count="3">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─── -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-card-frame">
+            <div class="about-avatar-ring">
+              <div class="about-avatar">AS</div>
+            </div>
+            <div class="tools-floating">
+              <div class="tool-pill tool-1">CapCut</div>
+              <div class="tool-pill tool-2">Premiere Pro</div>
+              <div class="tool-pill tool-3">After Effects</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-text">
+          <span class="section-tag">About Me</span>
+          <h2 class="section-title">I Turn Raw Footage Into <span class="gradient-text">Viral Stories</span></h2>
+          <p class="about-bio">
+            I'm Abhijeet Sharma, a short-form video editor with a passion for crafting content that gets results.
+            Whether you're a brand, influencer, or creator — I understand what makes people stop scrolling and actually
+            watch.
+          </p>
+          <p class="about-bio">
+            I work with tools like <strong>CapCut</strong>, <strong>Adobe Premiere Pro</strong>, and <strong>After
+              Effects</strong> to deliver polished, platform-ready edits that drive real engagement.
+          </p>
+          <div class="about-tools">
+            <div class="tool-badge"><span>✦</span> CapCut</div>
+            <div class="tool-badge"><span>✦</span> Adobe Premiere Pro</div>
+            <div class="tool-badge"><span>✦</span> After Effects</div>
+            <div class="tool-badge"><span>✦</span> Color Grading</div>
+            <div class="tool-badge"><span>✦</span> Sound Design</div>
+            <div class="tool-badge"><span>✦</span> Motion Graphics</div>
+          </div>
+          <a href="#contact" class="btn-primary" style="margin-top: 2rem; display: inline-block;">Work With Me →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ─── PROCESS ─── -->
+  <section class="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">How It Works</span>
+        <h2 class="section-title">Simple &amp; <span class="gradient-text">Fast Process</span></h2>
+      </div>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Share Your Raw Footage</h3>
+          <p>Send me your clips, brief, and references via Google Drive or WeTransfer.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>I Edit &amp; Polish</h3>
+          <p>I craft your edit with hooks, pacing, transitions, color grade, and sound.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Review &amp; Revise</h3>
+          <p>You review the draft. I make revisions until you're 100% happy.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3>Receive &amp; Post</h3>
+          <p>Get your final export in all required formats — ready to post and go viral.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FAQ ─── -->
+  <section class="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FAQs</span>
+        <h2 class="section-title">Common <span class="gradient-text">Questions</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">What platforms do you edit for? <span class="faq-icon">+</span></button>
+          <div class="faq-a">I edit for all major platforms — Instagram Reels, YouTube Shorts, TikTok, Facebook, and
+            general promotional videos. Each video is optimized for the specific platform's format and audience.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How long does it take to deliver? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Standard delivery is 24–48 hours for 1-2 minute videos. Longer or more complex projects may
+            take 2–4 days. Rush delivery is available for an additional fee.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What file formats do you accept for raw footage? <span
+              class="faq-icon">+</span></button>
+          <div class="faq-a">I accept MP4, MOV, AVI, MKV, and most common video formats. You can share via Google Drive,
+            WeTransfer, or Dropbox.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How many revisions do I get? <span class="faq-icon">+</span></button>
+          <div class="faq-a">All packages include 2 free revisions. Additional revisions can be requested at a small
+            fee. I work closely with clients to ensure the final output matches their vision.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you offer monthly retainer packages? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Yes! Monthly packages are available for content creators and brands who need consistent
+            editing. These offer better rates and priority delivery. Reach out to discuss custom plans.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-glow"></div>
+        <span class="section-tag">Let's Connect</span>
+        <h2 class="section-title">Ready to Go <span class="gradient-text">Viral?</span></h2>
+        <p class="contact-sub">Tell me about your project and I'll get back to you within 24 hours.</p>
+
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Rahul Gupta" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed</label>
+            <select id="service" name="service">
+              <option value="">Select a service...</option>
+              <option>Short-Form Editing (Reels / Shorts / TikTok)</option>
+              <option>Motion Graphics</option>
+              <option>Color Grading</option>
+              <option>Full Package (Editing + Grading + Sound)</option>
+              <option>Monthly Retainer</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="4"
+              placeholder="Tell me about your content, platform, and goals..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary btn-full">Send Message →</button>
+        </form>
+
+        <div class="contact-socials">
+          <a href="mailto:abhijeet@example.com" class="social-link">✉ Email</a>
+          <a href="https://instagram.com" target="_blank" class="social-link">📸 Instagram</a>
+          <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="social-link">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-text">Abhijeet<span class="accent">.</span></span>
+          <p>Short-Form Video Editor crafting content that converts — one frame at a time.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Abhijeet Sharma. All rights reserved.</p>
+        <p>Made with ❤ for creators</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="floating-ctas">
+    <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="float-btn float-whatsapp" title="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="30" height="30">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+    </a>
+    <a href="#contact" class="float-btn float-quote" title="Get a Quote">💬</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
